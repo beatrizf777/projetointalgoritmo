@@ -1,13 +1,7 @@
 # Imagens
 
-Pasta destinada a sprites, fundos, icones e outros elementos visuais.
+Pasta destinada a sprites, fundos, ícones e outros elementos visuais.
 
-## Conteudo atual
+## Conteúdo atual
 
-- `spritesheet.bmp`: spritesheet base do template.
-
-## Recomendações
-
-- Separe imagens por tema quando o projeto crescer.
-- Mantenha dimensoes e padroes consistentes para facilitar colisao e animacao.
-- Prefira formatos com transparencia quando necessario (ex.: `.png`).
+Nenhuma imagem é usada nesta versão: toda a interface do Real or AI? é desenhada com formas e textos do Pygame. O utilitário `src/sprites.py` do template foi mantido para uso futuro.

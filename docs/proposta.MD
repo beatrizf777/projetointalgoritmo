@@ -29,6 +29,10 @@ Indique qual tema específico o grupo escolheu **dentro do eixo temático defini
 
 > O tema estará presente na mecânica principal, na qual o jogador deverá analisar diferentes textos e identificar se foram produzidos por uma pessoa ou por uma inteligência artificial. Os desafios e explicações apresentados ao longo das rodadas abordarão a confiabilidade dos conteúdos digitais, os possíveis erros de identificação e a importância de não confiar cegamente em resultados automatizados.
 
+**Aspecto de uso responsável e relevância do tema:**
+
+> O aspecto trabalhado é a **confiabilidade e a análise crítica dos resultados**. Textos gerados por IA estão cada vez mais presentes em redes sociais, notícias, trabalhos escolares e mensagens, e muitas pessoas recorrem a "detectores de IA" para decidir se um conteúdo é confiável ou se alguém usou IA. Esses detectores, porém, erram, inclusive com alta confiança aparente, e decisões baseadas apenas neles podem gerar acusações injustas ou desinformação. O jogo mostra que nenhum sinal isolado (formalidade, informalidade, estrutura do texto ou a porcentagem de um detector) comprova a autoria, e que a decisão final deve ser revisada por uma pessoa.
+
 ## 4. Tipo de jogo
 
 Indique o estilo do jogo. Exemplos: desviar de obstáculos, coleta de itens, labirinto, perguntas e respostas, memória, Pong, Snake, Breakout, corrida ou sobrevivência simples.
@@ -53,7 +57,7 @@ Descreva o objetivo principal. Por exemplo: coletar itens, sobreviver por determ
 
 **Objetivo:**
 
-> Analisar os conteúdos apresentados durante a partida e identificar corretamente sua origem, acumulando pontos e completando todas as rodadas antes que o tempo termine ou as vidas sejam esgotada. Ao longo do jogo, o jogador também deverá compreender que a identificação de conteúdos gerados por IA possui limitações e não deve ser considerada totalmente confiável.
+> Analisar os conteúdos apresentados durante a partida e identificar corretamente sua origem, acumulando pontos e completando todas as rodadas antes que o tempo termine ou as vidas sejam esgotadas. Ao longo do jogo, o jogador também deverá compreender que a identificação de conteúdos gerados por IA possui limitações e não deve ser considerada totalmente confiável.
 
 ## 7. Regras principais
 
@@ -123,3 +127,33 @@ Liste até três funcionalidades extras para implementar somente depois que a ve
 - Melhoria 1: Implementação de uma funcionalidade na qual o jogador poderá inserir um texto próprio para receber uma análise experimental de características da escrita, sem afirmar que é possível determinar sua autoria com precisão.
 - Melhoria 2: Criação de novas categorias de desafios, incluindo situações relacionadas a imagens manipuladas, notícias falsas, golpes digitais e privacidade.
 - Melhoria 3: Implementação de recursos visuais adicionais, como animações, efeitos sonoros, níveis de dificuldade e aprimoramento do ranking.
+
+## 15. Atualizações para a entrega final
+
+O escopo mínimo foi cumprido. As mudanças em relação ao planejamento inicial foram:
+
+- **Detector automático simulado:** para tornar verificável o tema "limites das ferramentas de detecção", cada rodada mostra o palpite de um detector de IA com uma porcentagem de certeza. Ele acerta 80% das vezes no nível fácil, 60% no médio e 40% no difícil, e a porcentagem exibida não tem relação com o acerto. O feedback informa se o detector acertou, e a tela final mostra quantas vezes o jogador seguiu o detector e errou ou o contrariou e acertou.
+- **Rodadas:** cada partida tem 6 rodadas (2 por nível, do fácil ao difícil), sempre com 3 textos humanos e 3 de IA em ordem aleatória, sorteados de um banco de 12 textos.
+- **Pontuação por nível:** fácil +15, médio +35, difícil +50.
+- **Cronômetro:** 2 minutos e 30 segundos para a partida inteira, pausado na tela de explicação para não penalizar a leitura do feedback.
+- **Arquivos:** o banco de textos passou a ser lido de `data/conteudos.json`; o recorde (`data/recorde.txt`) e o ranking com nome do jogador (`data/ranking.txt`) são gravados ao final da partida.
+- **Controles extras:** teclas `1` e `2` como alternativa ao mouse.
+- **Melhorias da seção 14:** a melhoria 3 foi parcialmente implementada (níveis de dificuldade e ranking). As melhorias 1 e 2 ficaram fora do escopo.
+
+## 16. Organização do código
+
+- `main.py`: ponto de entrada.
+- `src/config.py`: constantes (tela, cores, regras, pontuação, caminhos).
+- `src/funcoes.py`: regras do jogo, sem desenho, para poderem ser testadas.
+- `src/telas.py`: desenho das telas e do HUD.
+- `src/dados.py`: leitura e gravação de arquivos.
+- `src/jogo.py`: loop principal e tratamento de eventos.
+- `tests/test_logica.py`: testes automatizados com pytest.
+
+## 17. Recursos utilizados
+
+Python 3, Pygame (fonte padrão incluída na biblioteca) e pytest. Não foram usadas imagens, sons ou fontes externas. As referências completas estão no `README.md`.
+
+## 18. Declaração de originalidade
+
+Declaramos que este jogo foi desenvolvido pelo grupo a partir do template da disciplina, com proposta, regras, mecânicas e banco de textos próprios. Não se trata de reutilização de projetos de semestres anteriores nem de cópia de tutoriais ou repositórios. Recursos externos e ferramentas de apoio estão identificados no `README.md`.

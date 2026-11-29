@@ -1,10 +1,10 @@
 # Testes
 
-Esta pasta contem testes automatizados do projeto.
+Esta pasta contém os testes automatizados do projeto.
 
 ## Arquivos
 
-- `test_logica.py`: valida funcoes puras de logica em `src/funcoes.py`.
+- `test_logica.py`: valida as regras de `src/funcoes.py` (sorteio, detector, pontuação, vidas, tempo, fim de partida), a leitura/gravação de `src/dados.py` (conteúdos, recorde, ranking) e a quebra de texto de `src/telas.py`.
 
 ## Como executar
 
@@ -12,7 +12,4 @@ Esta pasta contem testes automatizados do projeto.
 python -m pytest
 ```
 
-## Boas praticas
-
-- Crie testes para toda regra de pontuacao, vidas e condicoes de fim de jogo.
-- Prefira funcoes pequenas e testaveis no modulo `src/funcoes.py`.
+Os testes de recorde e ranking usam a pasta temporária do pytest (`tmp_path`), então não alteram os arquivos reais de `data/`.

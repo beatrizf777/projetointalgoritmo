@@ -1,76 +1,150 @@
-# Banco de conteúdos. Cada item: texto, origem ("humano" ou "ia"), dificuldade (facil, media e dificil) e explicação.
+"""Leitura e gravação de arquivos do jogo: banco de conteúdos, recorde e ranking."""
 
-CONTEUDOS = [
-    {
-        "texto": "Fui sair de casa e começou a chover bem na hora, ainda tive que voltar pra pegar o guarda-chuva. que ódio kkk",
-        "origem": "humano",
-        "dificuldade": "facil",
-        "explicacao": "Relato cotidiano com linguagem informal e uma reação pessoal. Mesmo assim, esses elementos não comprovam que o texto foi escrito por uma pessoa."
-    },
-    {
-        "texto": "Esqueci minha garrafa de água na faculdade e só percebi quando já estava no ônibus voltando pra casa.",
-        "origem": "humano",
-        "dificuldade": "facil",
-        "explicacao": "O texto apresenta uma situação específica do cotidiano, mas uma IA também poderia produzir um relato semelhante."
-    },
-    {
-        "texto": "A inteligência artificial é uma tecnologia que permite realizar tarefas de forma automatizada, auxiliando as pessoas em diferentes atividades do dia a dia.",
-        "origem": "ia",
-        "dificuldade": "facil",
-        "explicacao": "O texto apresenta uma explicação direta e genérica sobre tecnologia, característica comum em respostas de IA, mas não exclusiva delas."
-    },
-    {
-        "texto": "A IA pode ser utilizada para organizar compromissos, responder perguntas e facilitar tarefas, tornando algumas atividades mais rápidas e práticas.",
-        "origem": "ia",
-        "dificuldade": "facil",
-        "explicacao": "A frase apresenta informações organizadas e gerais sobre aplicações da IA. Isso pode aparecer tanto em textos humanos quanto artificiais."
-    },
-    {
-        "texto": "Comecei a usar um aplicativo pra organizar meus estudos, mas acabo perdendo mais tempo escolhendo o que fazer do que realmente estudando. pelo menos a intenção é boa.",
-        "origem": "humano",
-        "dificuldade": "medio",
-        "explicacao": "O texto combina uma experiência pessoal com uma observação bem-humorada. Ainda assim, uma IA pode reproduzir esse estilo."
-    },
-    {
-        "texto": "Às vezes, parece que a gente tem ferramentas demais pra facilitar a rotina e, mesmo assim, continua sem tempo pra fazer tudo. talvez o problema não seja a falta de organização.",
-        "origem": "humano",
-        "dificuldade": "medio",
-        "explicacao": "A frase apresenta uma reflexão pessoal e uma opinião implícita, mas isso não é suficiente para determinar sua autoria."
-    },
-    {
-        "texto": "Aplicativos de organização podem contribuir para uma rotina mais produtiva, especialmente quando utilizados de acordo com as necessidades de cada pessoa. No entanto, o excesso de notificações também pode gerar distrações.",
-        "origem": "ia",
-        "dificuldade": "medio",
-        "explicacao": "O texto apresenta uma estrutura equilibrada, considerando vantagens e limitações. Esse padrão pode ser comum em respostas de IA, mas não é uma prova."
-    },
-    {
-        "texto": "O uso da inteligência artificial na educação oferece novas possibilidades de aprendizagem, permitindo que estudantes tenham acesso a explicações e recursos personalizados. Entretanto, é importante que essas ferramentas sejam utilizadas como apoio, e não como substitutas do pensamento crítico.",
-        "origem": "ia",
-        "dificuldade": "medio",
-        "explicacao": "A construção organizada e a apresentação de benefícios acompanhados de ressalvas são comuns em textos gerados por IA, mas também podem ser utilizadas por pessoas."
-    },
-    {
-        "texto": "Tem músicas que parecem guardar uma versão antiga da gente. Escuto algumas e lembro de lugares que nem existem mais na minha rotina, mas que, de alguma forma, continuam presentes.",
-        "origem": "humano",
-        "dificuldade": "dificil",
-        "explicacao": "O texto utiliza uma associação subjetiva entre música e memória. Entretanto, construções emocionais e metafóricas também podem ser produzidas por IA."
-    },
-    {
-        "texto": "Sempre achei curioso como uma conversa pode mudar completamente a impressão que temos de alguém. Às vezes, uma frase pequena fica na cabeça por dias, enquanto outras conversas inteiras desaparecem.",
-        "origem": "humano",
-        "dificuldade": "dificil",
-        "explicacao": "A reflexão parte de uma percepção cotidiana e apresenta uma comparação subjetiva. Isso pode sugerir uma experiência pessoal, mas não comprova autoria humana."
-    },
-    {
-        "texto": "A praticidade proporcionada pelas tecnologias digitais transformou a maneira como lidamos com tarefas cotidianas. Contudo, quando a conveniência passa a orientar todas as nossas escolhas, existe o risco de deixarmos de questionar os caminhos que seguimos e as informações que consumimos.",
-        "origem": "ia",
-        "dificuldade": "dificil",
-        "explicacao": "O texto desenvolve uma reflexão abstrata e bem estruturada sobre tecnologia e comportamento. Essas características podem aparecer em conteúdos gerados por IA, mas também em textos humanos."
-    },
-    {
-        "texto": "A relação entre tecnologia e autonomia não é necessariamente contraditória. Uma ferramenta pode ampliar nossas possibilidades de escolha, mas também pode influenciar decisões de maneiras que nem sempre percebemos. Por isso, compreender como ela funciona é tão importante quanto saber utilizá-la.",
-        "origem": "ia",
-        "dificuldade": "dificil",
-        "explicacao": "O texto apresenta uma argumentação progressiva, com contrapontos e conclusão. Apesar de ser compatível com uma produção de IA, a estrutura não permite identificar sua origem com certeza."
-    }
-]
+import json
+import os
+
+ORIGENS_VALIDAS = ("humano", "ia")
+DIFICULDADES_VALIDAS = ("facil", "medio", "dificil")
+CAMPOS_OBRIGATORIOS = ("texto", "origem", "dificuldade", "explicacao")
+
+
+def conteudo_valido(item):
+    """Verifica se um item do banco de conteúdos tem todos os campos e valores corretos.
+
+    Args:
+        item (dict): conteúdo lido do arquivo.
+
+    Returns:
+        bool: True se o item pode ser usado no jogo.
+    """
+    if not isinstance(item, dict):
+        return False
+    for campo in CAMPOS_OBRIGATORIOS:
+        if campo not in item or not str(item[campo]).strip():
+            return False
+    return item["origem"] in ORIGENS_VALIDAS and item["dificuldade"] in DIFICULDADES_VALIDAS
+
+
+def carregar_conteudos(caminho):
+    """Lê o banco de conteúdos (textos a serem analisados) de um arquivo JSON.
+
+    Itens inválidos são ignorados para que um erro de digitação no arquivo
+    não derrube o jogo.
+
+    Args:
+        caminho (str): caminho do arquivo JSON.
+
+    Returns:
+        list[dict]: lista de conteúdos válidos.
+    """
+    with open(caminho, "r", encoding="utf-8") as arquivo:
+        itens = json.load(arquivo)
+    return [item for item in itens if conteudo_valido(item)]
+
+
+def carregar_recorde(caminho):
+    """Lê a melhor pontuação registrada.
+
+    Args:
+        caminho (str): caminho do arquivo de recorde.
+
+    Returns:
+        int: o recorde salvo, ou 0 se o arquivo não existir ou estiver vazio/inválido.
+    """
+    if not os.path.exists(caminho):
+        return 0
+    with open(caminho, "r", encoding="utf-8") as arquivo:
+        conteudo = arquivo.read().strip()
+    return int(conteudo) if conteudo.isdigit() else 0
+
+
+def salvar_recorde(caminho, pontos):
+    """Grava a pontuação como novo recorde se ela for maior que o atual.
+
+    Args:
+        caminho (str): caminho do arquivo de recorde.
+        pontos (int): pontuação obtida na partida.
+
+    Returns:
+        bool: True se a pontuação virou o novo recorde.
+    """
+    if pontos <= carregar_recorde(caminho):
+        return False
+    with open(caminho, "w", encoding="utf-8") as arquivo:
+        arquivo.write(str(pontos))
+    return True
+
+
+def ler_linha_ranking(linha):
+    """Converte uma linha do arquivo de ranking ("nome;pontos") em tupla.
+
+    Args:
+        linha (str): linha lida do arquivo.
+
+    Returns:
+        tuple | None: (nome, pontos) ou None se a linha estiver mal formatada.
+    """
+    partes = linha.strip().split(";")
+    if len(partes) != 2 or not partes[1].isdigit():
+        return None
+    return (partes[0], int(partes[1]))
+
+
+def ordenar_ranking(ranking):
+    """Ordena o ranking da maior para a menor pontuação.
+
+    Args:
+        ranking (list[tuple]): lista de (nome, pontos).
+
+    Returns:
+        list[tuple]: nova lista ordenada.
+    """
+    return sorted(ranking, key=lambda registro: registro[1], reverse=True)
+
+
+def carregar_ranking(caminho):
+    """Lê todas as partidas registradas no ranking, já ordenadas.
+
+    Args:
+        caminho (str): caminho do arquivo de ranking.
+
+    Returns:
+        list[tuple]: lista de (nome, pontos), da maior para a menor pontuação.
+    """
+    if not os.path.exists(caminho):
+        return []
+    ranking = []
+    with open(caminho, "r", encoding="utf-8") as arquivo:
+        for linha in arquivo:
+            registro = ler_linha_ranking(linha)
+            if registro is not None:
+                ranking.append(registro)
+    return ordenar_ranking(ranking)
+
+
+def limpar_nome(nome):
+    """Prepara o nome digitado para ser salvo no ranking.
+
+    Remove espaços extras e o caractere ";" (usado como separador no arquivo).
+    Nome vazio vira "Anônimo".
+
+    Args:
+        nome (str): nome digitado pelo jogador.
+
+    Returns:
+        str: nome pronto para gravação.
+    """
+    nome = nome.replace(";", "").strip()
+    return nome if nome else "Anônimo"
+
+
+def salvar_no_ranking(caminho, nome, pontos):
+    """Acrescenta uma partida ao final do arquivo de ranking.
+
+    Args:
+        caminho (str): caminho do arquivo de ranking.
+        nome (str): nome do jogador.
+        pontos (int): pontuação da partida.
+    """
+    with open(caminho, "a", encoding="utf-8") as arquivo:
+        arquivo.write(f"{limpar_nome(nome)};{pontos}\n")

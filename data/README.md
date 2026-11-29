@@ -1,13 +1,13 @@
 # Dados
 
-Esta pasta guarda arquivos de persistencia simples em texto.
+Esta pasta guarda os arquivos lidos e gravados pelo jogo.
 
 ## Arquivos
 
-- `recorde.txt`: melhor pontuacao registrada.
-- `ranking.txt`: base para ranking de jogadores (opcional neste template).
-- `README.txt`: arquivo legado; manter por compatibilidade se necessario.
+- `conteudos.json`: banco de textos do jogo. Cada item tem `texto`, `origem` (`humano` ou `ia`), `dificuldade` (`facil`, `medio` ou `dificil`) e `explicacao`.
+- `recorde.txt`: melhor pontuação registrada (um número inteiro).
+- `ranking.txt`: uma linha por partida salva, no formato `nome;pontos`.
 
-## Observacao
+## Observação
 
-Evite versionar dados pessoais reais dos jogadores.
+Evite versionar dados pessoais reais dos jogadores. Para zerar o ranking e o recorde, basta esvaziar `ranking.txt` e `recorde.txt`.
